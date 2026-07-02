@@ -1,0 +1,37 @@
+[project]
+name = "skyblogs"
+version = "0.1.0"
+description = "SkyBlogs - a simple blogging platform (SE01 Web Engineering course project)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=5.2",
+]
+
+[dependency-groups]
+dev = [
+    "black>=25.1",
+    "pylint>=3.3",
+    "pylint-django>=2.6",
+    "pytest>=8.3",
+    "pytest-django>=4.9",
+    "pytest-cov>=6.0",
+    "coverage>=7.6",
+]
+
+[tool.black]
+line-length = 88
+target-version = ["py312"]
+
+[tool.coverage.run]
+source = ["."]
+omit = [
+    ".venv/*",
+    "*/migrations/*",
+    "manage.py",
+    "skyblogs/asgi.py",
+    "skyblogs/wsgi.py",
+]
+
+[tool.coverage.report]
+show_missing = true

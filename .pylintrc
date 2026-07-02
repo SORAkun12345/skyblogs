@@ -1,0 +1,14 @@
+[MAIN]
+load-plugins=pylint_django
+django-settings-module=skyblogs.settings
+ignore=migrations
+ignore-paths=.venv
+
+[FORMAT]
+max-line-length=88
+
+[MESSAGES CONTROL]
+disable=
+    missing-module-docstring,
+    missing-class-docstring,
+    missing-function-docstring
