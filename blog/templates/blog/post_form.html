@@ -1,0 +1,13 @@
+{% extends "blog/base.html" %}
+
+{% block title %}New post — SkyBlogs{% endblock %}
+
+{% block content %}
+<h1 class="page-title">New post</h1>
+<form class="stacked-form" method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-primary" type="submit">Publish</button>
+  <a class="btn btn-ghost" href="{% url 'blog:index' %}">Cancel</a>
+</form>
+{% endblock %}

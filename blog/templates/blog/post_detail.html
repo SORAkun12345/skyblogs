@@ -1,0 +1,41 @@
+{% extends "blog/base.html" %}
+
+{% block title %}{{ post.title }} — SkyBlogs{% endblock %}
+
+{% block content %}
+<article class="post">
+  <h1 class="post-title">{{ post.title }}</h1>
+  <p class="post-meta">
+    by <a href="{% url 'blog:posts-by-author' post.author.username %}">{{ post.author.username }}</a>
+    · {{ post.created_date|date:"Y-m-d H:i" }}
+  </p>
+  <div class="post-body">{{ post.text|linebreaks }}</div>
+</article>
+
+<section class="comments">
+  <h2>Comments</h2>
+  <ul id="comment-list" class="comment-list">
+    {% for comment in post.comments.all %}
+      {% include "blog/_comment.html" %}
+    {% empty %}
+      <li class="empty" id="no-comments">No comments yet.</li>
+    {% endfor %}
+  </ul>
+
+  {% if user.is_authenticated %}
+    <form class="comment-form"
+          hx-post="{% url 'blog:add-comment' post.id %}"
+          hx-target="#comment-list"
+          hx-swap="beforeend"
+          hx-on::after-request="if(event.detail.successful) this.reset()">
+      {% csrf_token %}
+      {{ comment_form.text }}
+      <button class="btn btn-primary" type="submit">Post comment</button>
+    </form>
+  {% else %}
+    <p class="hint"><a href="{% url 'login' %}">Log in</a> to leave a comment.</p>
+  {% endif %}
+</section>
+
+<p class="back"><a href="{% url 'blog:index' %}">&larr; Back to all posts</a></p>
+{% endblock %}

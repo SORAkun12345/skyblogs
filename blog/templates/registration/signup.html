@@ -1,0 +1,13 @@
+{% extends "blog/base.html" %}
+
+{% block title %}Sign up — SkyBlogs{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Create an account</h1>
+<form class="stacked-form" method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-primary" type="submit">Sign up</button>
+</form>
+<p class="hint">Already registered? <a href="{% url 'login' %}">Log in</a>.</p>
+{% endblock %}

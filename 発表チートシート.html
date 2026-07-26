@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyBlogs 発表チートシート</title>
+<style>
+  :root{
+    --ink:#1b2733; --muted:#5b6675; --blue:#2563eb; --navy:#16204a;
+    --line:#d9e2f1; --ice:#eef3fb; --green:#0fa36b; --amber:#b4690e;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:"Hiragino Sans","Yu Gothic",system-ui,-apple-system,sans-serif;
+    color:var(--ink); margin:0; padding:24px; line-height:1.5; font-size:13px;
+    background:#fff; max-width:920px; margin:0 auto;
+  }
+  h1{font-size:22px; margin:0 0 2px; color:var(--navy);}
+  h1 span{color:var(--blue);}
+  .sub{color:var(--muted); font-size:12px; margin:0 0 14px;}
+  h2{font-size:14px; margin:16px 0 8px; color:var(--navy);
+     border-bottom:2px solid var(--ice); padding-bottom:3px;}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .box{border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:#fff;}
+  .box.ice{background:var(--ice); border-color:var(--line);}
+  code,.cmd{font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:12px;}
+  .cmd{display:block; background:#0f1730; color:#e6ecfa; padding:8px 10px;
+       border-radius:6px; margin:4px 0; white-space:pre-wrap; word-break:break-all;}
+  .kv{font-size:12px;} .kv b{color:var(--navy);}
+  ol.flow{margin:6px 0 0; padding-left:20px;}
+  ol.flow li{margin:4px 0;}
+  .pill{display:inline-block; background:var(--blue); color:#fff; font-size:11px;
+        font-weight:600; padding:1px 8px; border-radius:999px; margin-right:4px;}
+  table{width:100%; border-collapse:collapse; margin-top:6px; font-size:12px;}
+  th,td{border:1px solid var(--line); padding:6px 8px; vertical-align:top; text-align:left;}
+  th{background:var(--navy); color:#fff; font-weight:600;}
+  tr:nth-child(even) td{background:var(--ice);}
+  td .where{font-family:ui-monospace,monospace; color:var(--navy);}
+  td .say{color:var(--muted);}
+  .n{display:inline-block; width:18px; height:18px; line-height:18px; text-align:center;
+     background:var(--blue); color:#fff; border-radius:50%; font-size:11px; font-weight:700;}
+  .note{border-left:3px solid var(--amber); background:#fdf6ec; padding:8px 12px;
+        border-radius:0 6px 6px 0; font-size:12px;}
+  .note b{color:var(--amber);}
+  .foot{margin-top:16px; color:var(--muted); font-size:11px; text-align:center;
+        border-top:1px solid var(--line); padding-top:8px;}
+  @media print{ body{padding:0; font-size:11.5px;} .cmd{background:#eef; color:#000;} h2{page-break-after:avoid;} }
+</style>
+</head>
+<body>
+
+<h1>Sky<span>Blogs</span> — 発表チートシート</h1>
+<p class="sub">SE01 Web Engineering / University of Aizu ・ 教員またはTAに1対1で見せてルーブリック採点。満点25/25構成。</p>
+
+<div class="grid2">
+  <div class="box ice">
+    <h2 style="margin-top:0;border:none;">直前準備（ターミナル）</h2>
+    <span class="cmd">cd "~/Claude/Projects/webエンジニアリング/skyblogs"
+uv run python manage.py migrate
+uv run python manage.py seed_demo
+uv run python manage.py runserver</span>
+    <div class="kv">→ Chromeで <b>http://127.0.0.1:8000/</b><br>
+    別コマンドは <b>⌘T</b> で新しいタブ（サーバーは止めない）。</div>
+  </div>
+  <div class="box">
+    <h2 style="margin-top:0;border:none;">ログイン情報</h2>
+    <div class="kv">
+      ユーザー名：<b>sora</b>（他に mei / ken）<br>
+      パスワード：<b>demo12345</b><br><br>
+      主なURL：<br>
+      <code>/</code> 一覧+検索　<code>/new/</code> 投稿(要ログイン)<br>
+      <code>/accounts/signup/</code> 登録　<code>/admin/</code> 管理画面
+    </div>
+  </div>
+</div>
+
+<h2>ライブデモの流れ（この順で1〜2分）</h2>
+<div class="box">
+  <ol class="flow">
+    <li><span class="pill">見せる</span>トップページ … 投稿一覧が新しい順に並ぶ。</li>
+    <li><span class="pill">HTMX</span>検索窓に「HTMX」など入力 … <b>リロードなし</b>で一覧が絞り込まれる（URLも変わる）。著者名リンクで著者別に。</li>
+    <li><span class="pill">認証</span>Sign up か sora でログイン → 右上に <b>+ New post</b> が出る。</li>
+    <li><span class="pill">入力</span>New post でタイトル・本文を入力 → Publish → 詳細ページへ。</li>
+    <li><span class="pill">HTMX</span>詳細のコメント欄に入力 → Post comment … <b>リロードなし</b>で下に追加。</li>
+    <li><span class="pill">品質</span>別タブで <code>uv run pytest</code> … 21件パス・カバレッジ97%。</li>
+  </ol>
+</div>
+
+<h2>ルーブリック8項目 — 見せる場所と一言</h2>
+<table>
+  <tr><th style="width:20px;">#</th><th style="width:30%;">項目</th><th style="width:32%;">どこを見せる</th><th>言うこと</th></tr>
+  <tr><td><span class="n">1</span></td><td>Tools / AI setup <b>(3)</b></td>
+    <td class="where">.gitignore / .pylintrc / AGENTS.md / pyproject.toml</td>
+    <td class="say">gitignore・AGENTS.md・pylintrcに加え、Black/Pylint/pytestを設定済み。</td></tr>
+  <tr><td><span class="n">2</span></td><td>Database schema <b>(3)</b></td>
+    <td class="where">cat blog/models.py</td>
+    <td class="say">Post・Commentの2モデル+標準Userで3表。CommentはPost/Userへの外部キー+カスケード。</td></tr>
+  <tr><td><span class="n">3</span></td><td>Business logic / views <b>(3)</b></td>
+    <td class="where">cat blog/views.py ＋ ブラウザの検索/絞り込み</td>
+    <td class="say">6ビューで一覧・検索・絞り込み・詳細・投稿・コメント・登録。ORMのみ、生SQLなし。</td></tr>
+  <tr><td><span class="n">4</span></td><td>Use of templates <b>(3)</b></td>
+    <td class="where">ls blog/templates/… ／ grep HttpResponse blog/views.py（0件）</td>
+    <td class="say">HTMLは全てテンプレート。ビューはrender()のみでPython内にHTMLは無い。</td></tr>
+  <tr><td><span class="n">5</span></td><td>User input <b>(3)</b></td>
+    <td class="where">ブラウザで登録→ログイン→投稿→コメント</td>
+    <td class="say">認証だけでなく投稿・コメントの入力フォーム。ModelFormでバリデーション。</td></tr>
+  <tr><td><span class="n">6</span></td><td>Rich interface / HTMX <b>(3)</b></td>
+    <td class="where">ブラウザで無リロード更新 ／ grep -rn "hx-" blog/templates</td>
+    <td class="say">検索もコメントもHTMXで部分更新。JSほぼ無し。aria-label・レスポンシブCSSも。</td></tr>
+  <tr><td><span class="n">7</span></td><td>Tests / specs / docs <b>(4)</b></td>
+    <td class="where">uv run pytest ／ README.md・AGENTS.md・DEPLOYMENT.md</td>
+    <td class="say">21件パス・カバレッジ97%。仕様と手順のドキュメントも3種。</td></tr>
+  <tr><td><span class="n">8</span></td><td>Project deployment <b>(3)</b></td>
+    <td class="where">cat DEPLOYMENT.md・Procfile ／ check --deploy</td>
+    <td class="say">環境変数で本番/開発を切替。WhiteNoise+Gunicorn。手順書あり、check --deployも通る。</td></tr>
+</table>
+
+<h2>AI生成部分・コードを聞かれたら</h2>
+<div class="note">
+  <b>正直に：</b>「AIツールを使って生成し、中身は自分で確認しています」（この授業はAI活用が前提）。<br>
+  <b>説明できる型（テスト）：</b>準備（データを作る）→ 実行（操作する）→ <code>assert</code>で検証。例で1つ言えればOK：
+  <br>・「投稿を削除するとコメントも消える（カスケード）」を確認するテスト
+  <br>・「未ログインで /new/ を開くとログイン画面に飛ばされる」ことを確認するテスト
+  <br>・「HTMXでコメント送信すると画面に追加されDBにも保存される」ことを確認するテスト
+</div>
+
+<h2>トラブル時</h2>
+<div class="grid2">
+  <div class="box"><div class="kv">
+    ・ページが空 → <code>uv run python manage.py seed_demo</code><br>
+    ・テーブルが無いエラー → <code>… migrate</code><br>
+    ・ポート使用中 → <code>runserver 8001</code> で別ポート
+  </div></div>
+  <div class="box"><div class="kv">
+    ・<b>月曜に必ず行く</b>（予備が水曜、3回目は無い）。<br>
+    ・ノートPCは電源・ネット確認。<br>
+    ・開始前に一度 seed→runserver を通しておく。
+  </div></div>
+</div>
+
+<p class="foot">SkyBlogs demo cheat sheet ・ 8 criteria × top band = 25/25 ・ Chromeで印刷 → PDF保存可</p>
+
+</body>
+</html>

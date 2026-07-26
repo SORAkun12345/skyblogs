@@ -1,0 +1,8 @@
+{% comment %}Partial: a single comment. Returned by HTMX when one is posted.{% endcomment %}
+<li class="comment">
+  <p class="comment-meta">
+    <strong>{{ comment.author.username }}</strong>
+    · {{ comment.created_date|date:"Y-m-d H:i" }}
+  </p>
+  <p class="comment-text">{{ comment.text|linebreaks }}</p>
+</li>

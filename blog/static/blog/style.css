@@ -1,0 +1,172 @@
+/* SkyBlogs — a small, responsive, accessible stylesheet. */
+
+:root {
+  --bg: #f5f7fa;
+  --card: #ffffff;
+  --ink: #1b2733;
+  --muted: #647082;
+  --accent: #2563eb;
+  --accent-ink: #ffffff;
+  --border: #e2e8f0;
+  --radius: 12px;
+  --maxw: 760px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Header / nav */
+.site-header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: .75rem;
+  padding-bottom: .75rem;
+  flex-wrap: wrap;
+}
+.brand {
+  font-weight: 800;
+  font-size: 1.35rem;
+  text-decoration: none;
+  color: var(--ink);
+  letter-spacing: -.02em;
+}
+.brand span { color: var(--accent); }
+.nav { display: flex; align-items: center; gap: .5rem; }
+.nav .who { color: var(--muted); font-size: .9rem; }
+.inline { display: inline; margin: 0; }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: .4rem .9rem;
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .15s, border-color .15s;
+}
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: #1d4ed8; }
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--border);
+}
+.btn-ghost:hover { border-color: var(--muted); }
+
+/* Layout blocks */
+main.wrap { padding-top: 1.5rem; padding-bottom: 3rem; }
+.page-title { font-size: 1.6rem; margin: .2rem 0 1rem; }
+
+/* Filters */
+.filters {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+.filters input {
+  flex: 1 1 auto;
+  min-width: 140px;
+  padding: .5rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 1rem;
+}
+
+/* Post list */
+.post-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.post-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem;
+}
+.post-card-title { margin: 0 0 .3rem; font-size: 1.2rem; }
+.post-card-title a { color: var(--ink); text-decoration: none; }
+.post-card-title a:hover { color: var(--accent); }
+.post-meta { color: var(--muted); font-size: .85rem; margin: 0 0 .5rem; }
+.post-meta a { color: var(--muted); }
+.post-excerpt { margin: 0; }
+.empty { color: var(--muted); }
+
+/* Single post */
+.post { background: var(--card); border: 1px solid var(--border);
+        border-radius: var(--radius); padding: 1.5rem; }
+.post-title { margin-top: 0; }
+.post-body { margin-top: 1rem; }
+
+/* Comments */
+.comments { margin-top: 2rem; }
+.comment-list { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .75rem; }
+.comment {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .75rem 1rem;
+}
+.comment-meta { margin: 0; font-size: .85rem; color: var(--muted); }
+.comment-text { margin: .25rem 0 0; }
+
+/* Forms */
+.stacked-form, .comment-form { display: grid; gap: .75rem; max-width: 100%; }
+.stacked-form p { margin: 0; display: grid; gap: .25rem; }
+.stacked-form input, .stacked-form textarea,
+.comment-form textarea {
+  width: 100%;
+  padding: .55rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+}
+.stacked-form .btn, .comment-form .btn { justify-self: start; }
+.helptext, .stacked-form .helptext { color: var(--muted); font-size: .8rem; }
+ul.errorlist { color: #b91c1c; margin: .2rem 0; padding-left: 1rem; }
+
+/* Messages */
+.messages { list-style: none; padding: 0; }
+.messages li {
+  background: #ecfdf5; border: 1px solid #a7f3d0;
+  padding: .6rem .9rem; border-radius: var(--radius); margin-bottom: .5rem;
+}
+
+.hint { color: var(--muted); }
+.back { margin-top: 1.5rem; }
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: .85rem;
+  padding: 1.25rem 0;
+}
+
+@media (max-width: 480px) {
+  .site-header .wrap { flex-direction: column; align-items: flex-start; }
+  .filters { flex-direction: column; }
+}

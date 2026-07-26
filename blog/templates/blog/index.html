@@ -1,0 +1,23 @@
+{% extends "blog/base.html" %}
+
+{% block title %}SkyBlogs — all posts{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Latest posts</h1>
+
+<form class="filters" role="search"
+      hx-get="{% url 'blog:index' %}"
+      hx-target="#post-list"
+      hx-select="#post-list"
+      hx-swap="outerHTML"
+      hx-trigger="submit, keyup changed delay:400ms from:[name='q'], change from:[name='date']"
+      hx-push-url="true">
+  <input type="search" name="q" value="{{ q }}"
+         placeholder="Search by title…" aria-label="Search by title">
+  <input type="date" name="date" value="{{ date }}" aria-label="Filter by date">
+  {% if author %}<input type="hidden" name="author" value="{{ author }}">{% endif %}
+  <button class="btn btn-primary" type="submit">Search</button>
+</form>
+
+{% include "blog/_post_list.html" %}
+{% endblock %}

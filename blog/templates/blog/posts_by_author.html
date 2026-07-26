@@ -1,0 +1,9 @@
+{% extends "blog/base.html" %}
+
+{% block title %}Posts by {{ author }} — SkyBlogs{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Posts by {{ author }}</h1>
+{% include "blog/_post_list.html" %}
+<p class="back"><a href="{% url 'blog:index' %}">&larr; Back to all posts</a></p>
+{% endblock %}
